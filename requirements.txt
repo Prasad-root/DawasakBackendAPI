@@ -34,3 +34,4 @@ sqlparse==0.5.5
 urllib3==2.7.0
 gunicorn
 whitenoise
+django-anymail[brevo]

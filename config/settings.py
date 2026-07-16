@@ -30,6 +30,9 @@ SECRET_KEY = 'django-insecure-xl!mu%9f(9=(bqvq@-x(3*6l(@^07uy5y(^21lmq5n3gwnz3j@
 
 # SECURITY WARNING: don't run with debug turned on in production!
 
+ANYMAIL = {
+    "BREVO_API_KEY": env('BREVO_API_KEY'),
+}
 
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'dashboard_home'
@@ -37,13 +40,11 @@ LOGOUT_REDIRECT_URL = 'login'
 
 
 # config/settings.py — production/real-sending config
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'info.centryxit@gmail.com'
-EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD')
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+EMAIL_BACKEND = 'anymail.backends.brevo.EmailBackend'
+ANYMAIL = {
+    "BREVO_API_KEY": env('BREVO_API_KEY'),
+}
+DEFAULT_FROM_EMAIL = 'info.centryxit@gmail.com' 
 
 DEBUG = True
 
@@ -68,6 +69,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'corsheaders',
     'storages',
+    'anymail',
     'tickets',
     'dashboard',
 ]
