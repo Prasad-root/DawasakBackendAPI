@@ -1,6 +1,10 @@
+annotated-types==0.7.0
+anyio==4.14.2
 asgiref==3.12.0
 boto3==1.43.49
 botocore==1.43.49
+brevo-python==5.0.1
+certifi==2026.6.17
 cffi==2.1.0
 cryptography==49.0.0
 dj-database-url==3.1.2
@@ -13,6 +17,10 @@ djangorestframework_simplejwt==5.5.1
 environ==1.0
 environs==15.0.1
 google-auth==2.56.0
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.18
 img2pdf==0.6.3
 jmespath==1.1.0
 lxml==6.1.1
@@ -24,6 +32,8 @@ psycopg2-binary==2.9.12
 pyasn1==0.6.4
 pyasn1_modules==0.4.2
 pycparser==3.0
+pydantic==2.13.4
+pydantic_core==2.46.4
 PyJWT==2.13.0
 python-dateutil==2.9.0.post0
 python-decouple==3.8
@@ -31,7 +41,6 @@ python-dotenv==1.2.2
 s3transfer==0.19.1
 six==1.17.0
 sqlparse==0.5.5
+typing-inspection==0.4.2
+typing_extensions==4.16.0
 urllib3==2.7.0
-gunicorn
-whitenoise
-django-anymail[brevo]
