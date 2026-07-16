@@ -25,7 +25,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-xl!mu%9f(9=(bqvq@-x(3*6l(@^07uy5y(^21lmq5n3gwnz3j@'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
 
 
 LOGIN_URL = 'login'
@@ -42,14 +41,17 @@ EMAIL_HOST_USER = 'info.centryxit@gmail.com'
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD')
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
+DEBUG = False
+
 ALLOWED_HOSTS = [
     "dawasakbackendapi-production.up.railway.app",
+    "dawasak.centryxit.com",
 ]
 
-CORS_ALLOWED_ORIGINS = [
+CSRF_TRUSTED_ORIGINS = [
+    "https://dawasakbackendapi-production.up.railway.app",
     "https://dawasak.centryxit.com",
 ]
-
 # Application definition
 
 INSTALLED_APPS = [
