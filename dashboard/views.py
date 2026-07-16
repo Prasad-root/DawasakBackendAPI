@@ -118,7 +118,6 @@ def issued_tickets_list(request):
     }
     return render(request, 'dashboard/issued_tickets.html', context)
 
-
 def _send_confirmation_email_safe(ticket):
     """Runs in a background thread — never let this take down a web worker."""
     try:
