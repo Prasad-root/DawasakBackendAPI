@@ -45,7 +45,7 @@ EMAIL_HOST_USER = 'info.centryxit@gmail.com'
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD')
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = [
     "dawasakbackendapi-production.up.railway.app",
