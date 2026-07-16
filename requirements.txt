@@ -3,12 +3,12 @@ anyio==4.14.2
 asgiref==3.12.0
 boto3==1.43.49
 botocore==1.43.49
-brevo-python==5.0.1
 certifi==2026.6.17
 cffi==2.1.0
 cryptography==49.0.0
 dj-database-url==3.1.2
 Django==6.0.7
+django-anymail[brevo]
 django-cors-headers==4.9.0
 django-environ==0.14.0
 django-storages==1.14.6
@@ -17,6 +17,7 @@ djangorestframework_simplejwt==5.5.1
 environ==1.0
 environs==15.0.1
 google-auth==2.56.0
+gunicorn
 h11==0.16.0
 httpcore==1.0.9
 httpx==0.28.1
@@ -44,5 +45,3 @@ sqlparse==0.5.5
 typing-inspection==0.4.2
 typing_extensions==4.16.0
 urllib3==2.7.0
-django-anymail[brevo]
-
