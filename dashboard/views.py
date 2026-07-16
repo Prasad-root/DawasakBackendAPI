@@ -7,7 +7,6 @@ from django.contrib import messages
 from django.conf import settings
 from django.utils import timezone
 import random
-import threading
 import logging
 logger = logging.getLogger(__name__)
 from tickets.email import send_ticket_confirmation_email
@@ -118,13 +117,6 @@ def issued_tickets_list(request):
     }
     return render(request, 'dashboard/issued_tickets.html', context)
 
-def _send_confirmation_email_safe(ticket):
-    """Runs in a background thread — never let this take down a web worker."""
-    try:
-        send_ticket_confirmation_email(ticket)
-    except Exception:
-        logger.exception(f"Failed to send confirmation email for ticket {ticket.id}")
-
 
 @login_required
 def update_ticket_status(request, ticket_id):
@@ -147,13 +139,12 @@ def update_ticket_status(request, ticket_id):
         ticket.confirmed_at = timezone.now()
         ticket.save()
 
-        threading.Thread(
-            target=_send_confirmation_email_safe,
-            args=(ticket,),
-            daemon=True,
-        ).start()
-
-        messages.success(request, f"Confirmed — code {ticket.ticket_code}. Sending email to {ticket.buyer_email}...")
+        try:
+            send_ticket_confirmation_email(ticket)
+            messages.success(request, f"Confirmed — code {ticket.ticket_code} sent to {ticket.buyer_email}.")
+        except Exception:
+            logger.exception(f"Failed to send confirmation email for ticket {ticket.id}")
+            messages.warning(request, f"Confirmed — code {ticket.ticket_code}, but the email failed to send to {ticket.buyer_email}.")
     else:
         ticket.save()
         messages.info(request, f"{ticket.buyer_email} marked as {ticket.get_status_display()}.")
