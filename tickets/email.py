@@ -1,0 +1,37 @@
+from django.core.mail import EmailMultiAlternatives
+from django.template.loader import render_to_string
+from django.conf import settings
+
+from .utils import generate_ticket_pdf
+
+
+def send_ticket_confirmation_email(ticket, event_name="දවසක් - Film in Concert", event_date="06 August 2026, Thursday · 6:30 PM",venue="SLTC Amphitheatre, Sri Lanka Technology Campus"):
+    context = {
+        'buyer_name': ticket.buyer_name,
+        'ticket_code': ticket.ticket_code,
+        'event_name': event_name,
+        'event_date': event_date,
+        'venue': venue,
+    }
+
+    html_body = render_to_string('emails/ticket_confirmation.html', context)
+    text_body = (
+        f"Hi {ticket.buyer_name},\n\n"
+        f"Your payment has been verified for {event_name}.\n"
+        f"Your ticket code is: {ticket.ticket_code}\n\n"
+        f"{event_date} — {venue}\n\n"
+        f"Your printable ticket is attached as a PDF."
+    )
+
+    email = EmailMultiAlternatives(
+        subject=f"Your Ticket is Confirmed — {event_name}",
+        body=text_body,
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        to=[ticket.buyer_email],
+    )
+    email.attach_alternative(html_body, "text/html")
+
+    pdf_bytes = generate_ticket_pdf(ticket)
+    email.attach(f"ticket_{ticket.ticket_code}.pdf", pdf_bytes, "application/pdf")
+
+    email.send()

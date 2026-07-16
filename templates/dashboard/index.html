@@ -1,0 +1,63 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <h1>Dashboard</h1>
+  <p class="page-sub">Live snapshot of the box office</p>
+</header>
+
+<div class="stats-row">
+  <div class="stat-card" style="--stub-color: var(--gold-soft)">
+    <span class="stat-icon">&#128100;</span>
+    <span class="stat-label">Registered clients</span>
+    <span class="stat-value">{{ registered_clients }}</span>
+    <span class="stat-foot">Unique buyer emails on file</span>
+  </div>
+
+  <div class="stat-card" style="--stub-color: var(--status-confirmed)">
+    <span class="stat-icon">&#127915;</span>
+    <span class="stat-label">Tickets sold</span>
+    <span class="stat-value">{{ sold }}</span>
+    <span class="stat-foot">{{ sold }} of {{ total_capacity }} allocated</span>
+  </div>
+
+  <div class="stat-card" style="--stub-color: var(--status-pending)">
+    <span class="stat-icon">&#127903;</span>
+    <span class="stat-label">Available tickets</span>
+    <span class="stat-value">{{ available }}</span>
+    <span class="stat-foot">Out of {{ total_capacity }} total capacity</span>
+  </div>
+</div>
+
+<div class="mini-panels">
+  <div class="mini-panel">
+    <h3>Recent uploads</h3>
+    <ul class="mini-list">
+      {% for t in recent_slips %}
+        <li>
+          <span class="li-email">{{ t.buyer_email }}</span>
+          <span class="li-meta">{{ t.created_at|date:"M j, H:i" }}</span>
+        </li>
+      {% empty %}
+        <li class="cell-muted">No submissions yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="mini-panel">
+    <h3>Recently issued</h3>
+    <ul class="mini-list">
+      {% for t in recent_tickets %}
+        <li>
+          <span class="li-email">{{ t.buyer_email }}</span>
+          <span class="li-meta">{{ t.ticket_code }}</span>
+        </li>
+      {% empty %}
+        <li class="cell-muted">No tickets issued yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Issued Tickets{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <h1>Issued Tickets</h1>
+  <p class="page-sub">Tickets that already have a code assigned</p>
+</header>
+
+<div class="control-row">
+  <div class="tabs" role="tablist" aria-label="Filter by status">
+    <a class="tab {% if status_filter == 'all' %}is-active{% endif %}" href="?status=all">All</a>
+    <a class="tab {% if status_filter == 'confirmed' %}is-active{% endif %}" href="?status=confirmed">Active</a>
+    <a class="tab {% if status_filter == 'hold' %}is-active{% endif %}" href="?status=hold">Hold</a>
+  </div>
+
+  <form method="get" class="search-wrap">
+    <input type="hidden" name="status" value="{{ status_filter }}">
+    <input type="text" name="q" value="{{ search }}" placeholder="Search by email or code…" autocomplete="off">
+  </form>
+</div>
+
+<div class="table-wrap">
+  <table class="deck-table">
+    <thead>
+      <tr>
+        <th>Buyer</th>
+        <th>Ticket code</th>
+        <th>Confirmed by</th>
+        <th>Slip</th>
+        <th>Status</th>
+        <th class="col-actions">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in tickets %}
+      <tr>
+        <td>
+          <div class="cell-email">{{ t.buyer_name }}</div>
+          <div class="cell-meta">{{ t.buyer_email }}</div>
+        </td>
+        <td class="cell-code">{{ t.ticket_code }}</td>
+        <td class="cell-meta">{{ t.confirmed_by.get_username|default:"—" }}</td>
+        <td>
+          <button class="view-slip-btn"
+            data-view
+            data-id="{{ t.id }}"
+            data-name="{{ t.buyer_name }}"
+            data-email="{{ t.buyer_email }}"
+            data-date="{{ t.created_at|date:'M j, H:i' }}"
+            data-status="{{ t.status }}"
+            data-status-label="{{ t.get_status_display }}"
+            data-code="{{ t.ticket_code|default:'' }}"
+            data-slip="{{ t.slip_image.url }}">View slip</button>
+        </td>
+        <td><span class="status-badge status-{{ t.status }}">{{ t.get_status_display }}</span></td>
+        <td>
+          <div class="action-cell">
+            {% if t.status == 'hold' %}
+              <button class="mini-action confirm" data-act
+                data-id="{{ t.id }}" data-target="confirmed"
+                data-name="{{ t.buyer_name }}" data-email="{{ t.buyer_email }}"
+                data-date="{{ t.created_at|date:'M j, H:i' }}" data-status="{{ t.status }}"
+                data-status-label="{{ t.get_status_display }}" data-code="{{ t.ticket_code|default:'' }}"
+                data-slip="{{ t.slip_image.url }}">Reactivate</button>
+            {% else %}
+              <button class="mini-action hold" data-act
+                data-id="{{ t.id }}" data-target="hold"
+                data-name="{{ t.buyer_name }}" data-email="{{ t.buyer_email }}"
+                data-date="{{ t.created_at|date:'M j, H:i' }}" data-status="{{ t.status }}"
+                data-status-label="{{ t.get_status_display }}" data-code="{{ t.ticket_code|default:'' }}"
+                data-slip="{{ t.slip_image.url }}">Hold</button>
+            {% endif %}
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="empty-state" {% if tickets %}hidden{% endif %}>No issued tickets match this view.</p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  window.NEXT_URL = "{{ request.path }}?status={{ status_filter }}{% if search %}&q={{ search }}{% endif %}";
+</script>
+{% endblock %}

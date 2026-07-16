@@ -1,0 +1,165 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body
+    style="
+      margin: 0;
+      padding: 0;
+      background-color: #0f0d09;
+      font-family: Arial, Helvetica, sans-serif;
+    "
+  >
+    <table
+      role="presentation"
+      width="100%"
+      cellpadding="0"
+      cellspacing="0"
+      style="background-color: #0f0d09; padding: 32px 16px"
+    >
+      <tr>
+        <td align="center">
+          <table
+            role="presentation"
+            width="100%"
+            style="
+              max-width: 520px;
+              background-color: #16140f;
+              border: 1px solid #c9a227;
+              border-radius: 12px;
+              overflow: hidden;
+            "
+          >
+            <!-- Top gold bar -->
+            <tr>
+              <td
+                style="
+                  background: linear-gradient(180deg, #f3d576, #c9a227);
+                  height: 6px;
+                  font-size: 0;
+                  line-height: 0;
+                "
+              >
+                &nbsp;
+              </td>
+            </tr>
+
+            <!-- Header -->
+            <tr>
+              <td style="padding: 32px 32px 8px; text-align: center">
+                <span
+                  style="
+                    color: #c9a227;
+                    font-size: 12px;
+                    letter-spacing: 2px;
+                    text-transform: uppercase;
+                  "
+                  >Ticket Confirmed</span
+                >
+                <h1 style="color: #f8ecc7; font-size: 24px; margin: 10px 0 0">
+                  {{ event_name }}
+                </h1>
+              </td>
+            </tr>
+
+            <!-- Greeting -->
+            <tr>
+              <td
+                style="
+                  padding: 16px 32px 0;
+                  color: #d9c98a;
+                  font-size: 14px;
+                  line-height: 1.6;
+                "
+              >
+                Hi {{ buyer_name }},<br /><br />
+                Your payment has been verified and your seat is locked in. Your
+                printable ticket is attached to this email as a PDF — please
+                bring it with you (digital or printed) for entry.
+              </td>
+            </tr>
+
+            <!-- Ticket code block -->
+            <tr>
+              <td style="padding: 24px 32px 8px">
+                <table
+                  role="presentation"
+                  width="100%"
+                  style="
+                    background-color: #0f0d09;
+                    border: 1px dashed #6b5b25;
+                    border-radius: 8px;
+                  "
+                >
+                  <tr>
+                    <td style="padding: 18px; text-align: center">
+                      <span
+                        style="
+                          color: #c9a227;
+                          font-size: 11px;
+                          letter-spacing: 2px;
+                          text-transform: uppercase;
+                        "
+                        >Ticket Code</span
+                      ><br />
+                      <span
+                        style="
+                          color: #f8ecc7;
+                          font-size: 28px;
+                          font-weight: bold;
+                          letter-spacing: 6px;
+                        "
+                        >{{ ticket_code }}</span
+                      >
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Event details -->
+            <tr>
+              <td
+                style="
+                  padding: 20px 32px 8px;
+                  color: #d9c98a;
+                  font-size: 13px;
+                  line-height: 1.8;
+                "
+              >
+                <strong style="color: #f8ecc7">Date &amp; Time:</strong> {{
+                event_date }}<br />
+                <strong style="color: #f8ecc7">Venue:</strong> {{ venue }}
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td style="padding: 28px 32px 32px; text-align: center">
+                <p style="color: #6b5b25; font-size: 11px; margin: 0">
+                  This ticket is non-transferable. Please carry a valid ID
+                  matching the name on the ticket.
+                </p>
+              </td>
+            </tr>
+
+            <tr>
+              <td
+                style="
+                  background: linear-gradient(180deg, #f3d576, #c9a227);
+                  height: 4px;
+                  font-size: 0;
+                  line-height: 0;
+                "
+              >
+                &nbsp;
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

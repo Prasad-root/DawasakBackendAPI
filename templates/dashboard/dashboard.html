@@ -1,0 +1,235 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>දවසක් — Admin Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'dashboard.css' %}" />
+  </head>
+  <body>
+    <div class="reel-strip" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <!-- ============ SIDEBAR ============ -->
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">දවසක්</span>
+          <span class="brand-sub">Admin Console</span>
+        </div>
+
+        <nav class="side-nav" aria-label="Sections">
+          <button class="nav-item is-active" data-page="dashboard">
+            <span class="nav-icon">&#9670;</span> Dashboard
+          </button>
+          <button class="nav-item" data-page="slips">
+            <span class="nav-icon">&#9776;</span> Upload Slips
+            <span class="nav-count" id="navSlipsCount">0</span>
+          </button>
+          <button class="nav-item" data-page="tickets">
+            <span class="nav-icon">&#127915;</span> Issued Tickets
+            <span class="nav-count" id="navTicketsCount">0</span>
+          </button>
+        </nav>
+
+        <div class="admin-chip">
+          <span class="admin-dot"></span>
+          <span>Signed in as <strong id="adminName">R. Fernando</strong></span>
+        </div>
+      </aside>
+
+      <!-- ============ MAIN ============ -->
+      <main class="deck-main">
+        <!-- ---------- DASHBOARD PAGE ---------- -->
+        <section class="page is-active" id="page-dashboard">
+          <header class="page-head">
+            <h1>Dashboard</h1>
+            <p class="page-sub">Live snapshot of the box office</p>
+          </header>
+
+          <div class="stats-row" id="statsRow"></div>
+
+          <div class="mini-panels">
+            <div class="mini-panel">
+              <h3>Recent uploads</h3>
+              <ul class="mini-list" id="recentSlipsList"></ul>
+            </div>
+            <div class="mini-panel">
+              <h3>Recently issued</h3>
+              <ul class="mini-list" id="recentTicketsList"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- UPLOAD SLIPS PAGE ---------- -->
+        <section class="page" id="page-slips">
+          <header class="page-head">
+            <h1>Upload Slips</h1>
+            <p class="page-sub">
+              Review payment proof and decide each submission
+            </p>
+          </header>
+
+          <div class="control-row">
+            <div
+              class="tabs"
+              id="slipTabs"
+              role="tablist"
+              aria-label="Filter by status"
+            >
+              <button class="tab is-active" data-filter="all">All</button>
+              <button class="tab" data-filter="pending">Pending</button>
+              <button class="tab" data-filter="confirmed">Confirmed</button>
+              <button class="tab" data-filter="hold">Hold</button>
+              <button class="tab" data-filter="rejected">Rejected</button>
+            </div>
+            <div class="search-wrap">
+              <input
+                type="text"
+                id="slipSearch"
+                placeholder="Search by email…"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="deck-table">
+              <thead>
+                <tr>
+                  <th>Email</th>
+                  <th>Uploaded</th>
+                  <th>Slip</th>
+                  <th>Status</th>
+                  <th class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="slipsTableBody"></tbody>
+            </table>
+            <p class="empty-state" id="slipsEmpty" hidden>
+              No submissions match this view.
+            </p>
+          </div>
+        </section>
+
+        <!-- ---------- ISSUED TICKETS PAGE ---------- -->
+        <section class="page" id="page-tickets">
+          <header class="page-head">
+            <h1>Issued Tickets</h1>
+            <p class="page-sub">Tickets that already have a code assigned</p>
+          </header>
+
+          <div class="control-row">
+            <div
+              class="tabs"
+              id="ticketTabs"
+              role="tablist"
+              aria-label="Filter by status"
+            >
+              <button class="tab is-active" data-filter="all">All</button>
+              <button class="tab" data-filter="confirmed">Active</button>
+              <button class="tab" data-filter="hold">Hold</button>
+            </div>
+            <div class="search-wrap">
+              <input
+                type="text"
+                id="ticketSearch"
+                placeholder="Search by email or code…"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="deck-table">
+              <thead>
+                <tr>
+                  <th>Email</th>
+                  <th>Ticket code</th>
+                  <th>Confirmed by</th>
+                  <th>Slip</th>
+                  <th>Status</th>
+                  <th class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ticketsTableBody"></tbody>
+            </table>
+            <p class="empty-state" id="ticketsEmpty" hidden>
+              No issued tickets match this view.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ============ ACTION / DETAIL MODAL (shared) ============ -->
+    <!-- <div class="modal-overlay" id="modalOverlay" hidden>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalEmail"
+      >
+        <button class="modal-close" id="modalClose" aria-label="Close">
+          &times;
+        </button>
+
+        <div class="modal-grid">
+          <div class="modal-slip">
+            <div class="slip-frame">
+              <img id="modalImage" src="" alt="Uploaded payment slip" />
+            </div>
+            <a
+              id="modalSlipLink"
+              class="slip-link"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              >Open full image in new tab &#8599;</a
+            >
+          </div>
+
+          <div class="modal-details">
+            <span class="modal-status-badge" id="modalStatusBadge"
+              >Pending</span
+            >
+            <h2 id="modalEmail">buyer@example.com</h2>
+
+            <dl class="detail-list">
+              <div>
+                <dt>Ticket ID</dt>
+                <dd id="modalId">#000000</dd>
+              </div>
+              <div>
+                <dt>Submitted</dt>
+                <dd id="modalDate">—</dd>
+              </div>
+              <div class="code-row" id="modalCodeRow" hidden>
+                <dt>Ticket code</dt>
+                <dd id="modalCodeInline">—</dd>
+              </div>
+            </dl>
+
+            <div class="action-question" id="actionQuestion"></div>
+
+            <div class="modal-actions" id="modalActions">
+              <button class="btn btn-cancel" id="cancelBtn">Cancel</button>
+              <button class="btn btn-confirm" id="confirmBtn">Confirm</button>
+            </div>
+            <p class="modal-note" id="modalNote"></p>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- Toast -->
+    <div class="toast" id="toast" hidden></div>
+
+    <script src="{% static 'dashboard.js' %}"></script>
+  </body>
+</html>
