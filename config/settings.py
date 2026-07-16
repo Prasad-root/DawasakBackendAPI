@@ -55,6 +55,7 @@ ALLOWED_HOSTS = [
 CSRF_TRUSTED_ORIGINS = [
     "https://dawasakbackendapi-production.up.railway.app",
     "https://dawasak.centryxit.com",
+    "https://dawasak.centryxit.com/tickets"
 ]
 # Application definition
 
@@ -161,14 +162,14 @@ STORAGES = {
     },
 }
 
-AWS_ACCESS_KEY_ID = env('ACCESS_KEY_ID')
-AWS_SECRET_ACCESS_KEY = env('SECRET_ACCESS_KEY')
-AWS_STORAGE_BUCKET_NAME = env('AWS_S3_BUCKET_NAME')
-AWS_S3_ENDPOINT_URL = env('AWS_ENDPOINT_URL')
-AWS_S3_REGION_NAME = env('AWS_DEFAULT_REGION')
-AWS_S3_ADDRESSING_STYLE = 'path'   # Railway doesn't support wildcard subdomains
-AWS_DEFAULT_ACL = None             # bucket is private
-AWS_QUERYSTRING_AUTH = True        # serve files via presigned URLs
+# AWS_ACCESS_KEY_ID = env('ACCESS_KEY_ID')
+# AWS_SECRET_ACCESS_KEY = env('SECRET_ACCESS_KEY')
+# AWS_STORAGE_BUCKET_NAME = env('AWS_S3_BUCKET_NAME')
+# AWS_S3_ENDPOINT_URL = env('AWS_ENDPOINT_URL')
+# AWS_S3_REGION_NAME = env('AWS_DEFAULT_REGION')
+# AWS_S3_ADDRESSING_STYLE = 'path'   # Railway doesn't support wildcard subdomains
+# AWS_DEFAULT_ACL = None             # bucket is private
+# AWS_QUERYSTRING_AUTH = True        # serve files via presigned URLs
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
