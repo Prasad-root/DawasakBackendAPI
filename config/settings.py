@@ -11,6 +11,10 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+import dj_database_url
+import os
+import environ
+
 env = __import__('environs').Env()
 env.read_env()  # read .env file, if it exists
 
