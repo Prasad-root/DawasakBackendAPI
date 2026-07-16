@@ -46,7 +46,7 @@ ALLOWED_HOSTS = []
 
 
 CORS_ALLOWED_ORIGINS = [
-    'dawasakbackendapi-production.up.railway.app',
+    'https://dawasakbackendapi-production.up.railway.app',
     "https://dawasak.centryxit.com",
 ]
 
