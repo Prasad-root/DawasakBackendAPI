@@ -55,7 +55,7 @@ ALLOWED_HOSTS = [
 CSRF_TRUSTED_ORIGINS = [
     "https://dawasakbackendapi-production.up.railway.app",
     "https://dawasak.centryxit.com",
-    "https://dawasak.centryxit.com/tickets"
+    ""
 ]
 # Application definition
 
