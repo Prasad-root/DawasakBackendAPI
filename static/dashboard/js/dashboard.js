@@ -1,54 +1,48 @@
-/* =====================================================
-   Shared modal for Upload Slips + Issued Tickets pages.
-
-   Buttons carry data-* attributes with that row's ticket
-   info (rendered server-side by Django):
-     [data-view]  -> read-only slip preview, no action
-     [data-act]   -> preview + Confirm/Cancel that submits
-                     a real POST to update_ticket_status
-
-   Each page sets two globals in its {% block extra_js %}:
-     window.STATUS_UPDATE_URL_TEMPLATE  (upload_slips.html only)
-     window.NEXT_URL                    (both pages)
-
-   Issued Tickets page doesn't define STATUS_UPDATE_URL_TEMPLATE,
-   so we fall back to building the URL by hand — same pattern,
-   just without needing the placeholder trick.
-===================================================== */
-
-const overlay          = document.getElementById("modalOverlay");
-const modalClose       = document.getElementById("modalClose");
-const modalImage       = document.getElementById("modalImage");
-const modalSlipLink    = document.getElementById("modalSlipLink");
-const modalEmail       = document.getElementById("modalEmail");
-const modalName        = document.getElementById("modalName");
-const modalId          = document.getElementById("modalId");
-const modalDate        = document.getElementById("modalDate");
+const overlay = document.getElementById("modalOverlay");
+const modalClose = document.getElementById("modalClose");
+const modalImage = document.getElementById("modalImage");
+const modalSlipLink = document.getElementById("modalSlipLink");
+const modalEmail = document.getElementById("modalEmail");
+const modalName = document.getElementById("modalName");
+const modalId = document.getElementById("modalId");
+const modalDate = document.getElementById("modalDate");
 const modalStatusBadge = document.getElementById("modalStatusBadge");
-const modalCodeRow     = document.getElementById("modalCodeRow");
-const modalCodeInline  = document.getElementById("modalCodeInline");
-const actionQuestion   = document.getElementById("actionQuestion");
-const confirmBtn       = document.getElementById("confirmBtn");
-const cancelBtn        = document.getElementById("cancelBtn");
+const modalCodeRow = document.getElementById("modalCodeRow");
+const modalCodeInline = document.getElementById("modalCodeInline");
+const actionQuestion = document.getElementById("actionQuestion");
+const confirmBtn = document.getElementById("confirmBtn");
+const cancelBtn = document.getElementById("cancelBtn");
+const modalNote = document.getElementById("modalNote");
 
 let pendingTicketId = null;
 let pendingTargetStatus = null;
 
-function getCsrfToken(){
+function getCsrfToken() {
   const el = document.querySelector('input[name="csrfmiddlewaretoken"]');
   return el ? el.value : "";
 }
 
-function buildStatusUrl(ticketId){
-  if (window.STATUS_UPDATE_URL_TEMPLATE){
+function buildStatusUrl(ticketId) {
+  if (window.STATUS_UPDATE_URL_TEMPLATE) {
     return window.STATUS_UPDATE_URL_TEMPLATE.replace("999999", ticketId);
   }
   // fallback if a page didn't set the template explicitly
   return `/admin-panel/tickets/${ticketId}/status/`;
 }
 
-function openModal(trigger){
+function resetModalLoadingState() {
+  confirmBtn.classList.remove("is-loading");
+  confirmBtn.disabled = false;
+  cancelBtn.disabled = false;
+  modalClose.disabled = false;
+  modalNote.classList.remove("is-loading");
+  modalNote.textContent = "";
+}
+
+function openModal(trigger) {
   const d = trigger.dataset;
+
+  resetModalLoadingState();
 
   modalImage.src = d.slip;
   modalImage.alt = `Payment slip from ${d.email}`;
@@ -61,7 +55,7 @@ function openModal(trigger){
   modalStatusBadge.textContent = d.statusLabel || d.status;
   modalStatusBadge.className = `modal-status-badge status-${d.status}`;
 
-  if (d.code){
+  if (d.code) {
     modalCodeRow.hidden = false;
     modalCodeInline.textContent = d.code;
   } else {
@@ -72,11 +66,13 @@ function openModal(trigger){
   pendingTicketId = d.id;
   pendingTargetStatus = targetStatus;
 
-  if (targetStatus){
-    const targetLabel = targetStatus.charAt(0).toUpperCase() + targetStatus.slice(1);
-    const extra = (targetStatus === "confirmed" && !d.code)
-      ? " and email a new ticket code to the buyer"
-      : "";
+  if (targetStatus) {
+    const targetLabel =
+      targetStatus.charAt(0).toUpperCase() + targetStatus.slice(1);
+    const extra =
+      targetStatus === "confirmed" && !d.code
+        ? " and email a new ticket code to the buyer"
+        : "";
     actionQuestion.hidden = false;
     actionQuestion.innerHTML = `Mark this submission as <strong>${targetLabel}</strong>${extra}?`;
     confirmBtn.hidden = false;
@@ -92,24 +88,41 @@ function openModal(trigger){
   document.body.style.overflow = "hidden";
 }
 
-function closeModal(){
+function closeModal() {
+  if (confirmBtn.classList.contains("is-loading")) return; // don't allow closing mid-submit
   overlay.hidden = true;
   document.body.style.overflow = "";
   pendingTicketId = null;
   pendingTargetStatus = null;
 }
 
-document.querySelectorAll("[data-view], [data-act]").forEach(el => {
+document.querySelectorAll("[data-view], [data-act]").forEach((el) => {
   el.addEventListener("click", () => openModal(el));
 });
 
 modalClose.addEventListener("click", closeModal);
 cancelBtn.addEventListener("click", closeModal);
-overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !overlay.hidden) closeModal(); });
+overlay.addEventListener("click", (e) => {
+  if (e.target === overlay) closeModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !overlay.hidden) closeModal();
+});
 
 confirmBtn.addEventListener("click", () => {
   if (!pendingTicketId || !pendingTargetStatus) return;
+  if (confirmBtn.classList.contains("is-loading")) return; // guard double-submit
+
+  // loading state — stays visible until the page navigates away on success
+  const sendsEmail = pendingTargetStatus === "confirmed";
+  confirmBtn.classList.add("is-loading");
+  confirmBtn.disabled = true;
+  cancelBtn.disabled = true;
+  modalClose.disabled = true;
+  modalNote.textContent = sendsEmail
+    ? "Confirming and sending ticket email…"
+    : "Updating status…";
+  modalNote.classList.add("is-loading");
 
   const form = document.createElement("form");
   form.method = "POST";
@@ -139,7 +152,7 @@ confirmBtn.addEventListener("click", () => {
 });
 
 /* auto-dismiss Django messages after a few seconds */
-document.querySelectorAll(".server-message").forEach(el => {
+document.querySelectorAll(".server-message").forEach((el) => {
   setTimeout(() => {
     el.style.transition = "opacity 0.4s ease";
     el.style.opacity = "0";

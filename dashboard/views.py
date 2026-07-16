@@ -147,3 +147,9 @@ def update_ticket_status(request, ticket_id):
 
     next_url = request.POST.get('next') or 'dashboard_home'
     return redirect(next_url)
+
+
+def root_redirect(request):
+    if request.user.is_authenticated:
+        return redirect('dashboard_home')
+    return redirect('login')

@@ -65,7 +65,13 @@ INSTALLED_APPS = [
     'dashboard',
 ]
 
+# Session timeout
+SESSION_COOKIE_AGE = 1800  # 30 minutes, in seconds
+SESSION_SAVE_EVERY_REQUEST = True
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True  
+
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware', 
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',

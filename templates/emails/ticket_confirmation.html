@@ -2,162 +2,631 @@
 <html>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ticket Confirmed</title>
   </head>
+
   <body
     style="
       margin: 0;
       padding: 0;
-      background-color: #0f0d09;
-      font-family: Arial, Helvetica, sans-serif;
+      background: #050403;
+      font-family: Georgia, &quot;Times New Roman&quot;, serif;
     "
   >
     <table
-      role="presentation"
       width="100%"
       cellpadding="0"
       cellspacing="0"
-      style="background-color: #0f0d09; padding: 32px 16px"
+      style="background: #050403; padding: 40px 15px"
     >
       <tr>
         <td align="center">
+          <!-- TICKET CARD -->
+
           <table
-            role="presentation"
             width="100%"
+            cellpadding="0"
+            cellspacing="0"
             style="
-              max-width: 520px;
-              background-color: #16140f;
-              border: 1px solid #c9a227;
-              border-radius: 12px;
+              max-width: 600px;
+              background: #0d0b08;
+              border: 1px solid #80621c;
+              border-radius: 16px;
               overflow: hidden;
             "
           >
-            <!-- Top gold bar -->
+            <!-- GOLD LIGHT TOP -->
+
             <tr>
-              <td
-                style="
-                  background: linear-gradient(180deg, #f3d576, #c9a227);
-                  height: 6px;
-                  font-size: 0;
-                  line-height: 0;
-                "
-              >
+              <td style="height: 5px; background: #d6ad42; font-size: 0">
                 &nbsp;
               </td>
             </tr>
 
-            <!-- Header -->
+            <!-- CINEMA HEADER -->
+
             <tr>
-              <td style="padding: 32px 32px 8px; text-align: center">
-                <span
+              <td
+                align="center"
+                style="
+                  padding: 45px 35px 35px;
+                  background-color: #100d09;
+                  background-image:
+                    radial-gradient(
+                      circle at 15% 20%,
+                      rgba(214, 173, 66, 0.1) 0%,
+                      rgba(214, 173, 66, 0) 40%
+                    ),
+                    radial-gradient(
+                      circle at 85% 15%,
+                      rgba(214, 173, 66, 0.1) 0%,
+                      rgba(214, 173, 66, 0) 45%
+                    );
+                "
+              >
+                <!-- decorative icon row: clef + reel -->
+                <table width="100%" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td align="left" style="width: 60px">
+                      <!-- treble clef style flourish -->
+                      <svg
+                        width="34"
+                        height="46"
+                        viewBox="0 0 34 46"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M18 2c-3 3-6 7-6 12 0 4 2 7 4 10-3 2-6 5-6 10 0 5 4 8 8 8 5 0 8-4 8-8 0-4-3-7-6-8l-2-9c3-1 6-4 6-8 0-4-3-7-6-7zm-1 4c1.5 0 2.5 1.5 2.5 3.5 0 2.5-1.8 4.5-4 5.5-.3-1.8-.5-3.5-.5-4.5 0-2.5 1-4.5 2-4.5zm-1 20c1.8.8 3.5 2.5 3.5 5 0 2.8-2.2 4.5-4.5 4.5s-4-1.8-4-4c0-3 2.5-4.7 5-5.5z"
+                          fill="#8d6c25"
+                          opacity="0.55"
+                        />
+                      </svg>
+                    </td>
+                    <td align="right" style="width: 60px">
+                      <!-- film reel flourish -->
+                      <svg
+                        width="46"
+                        height="46"
+                        viewBox="0 0 46 46"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <circle
+                          cx="23"
+                          cy="23"
+                          r="20"
+                          fill="none"
+                          stroke="#8d6c25"
+                          stroke-width="1.5"
+                          opacity="0.55"
+                        />
+                        <circle
+                          cx="23"
+                          cy="23"
+                          r="5"
+                          fill="none"
+                          stroke="#8d6c25"
+                          stroke-width="1.5"
+                          opacity="0.55"
+                        />
+                        <circle
+                          cx="23"
+                          cy="10"
+                          r="4"
+                          fill="none"
+                          stroke="#8d6c25"
+                          stroke-width="1.3"
+                          opacity="0.5"
+                        />
+                        <circle
+                          cx="34"
+                          cy="18"
+                          r="4"
+                          fill="none"
+                          stroke="#8d6c25"
+                          stroke-width="1.3"
+                          opacity="0.5"
+                        />
+                        <circle
+                          cx="30"
+                          cy="32"
+                          r="4"
+                          fill="none"
+                          stroke="#8d6c25"
+                          stroke-width="1.3"
+                          opacity="0.5"
+                        />
+                        <circle
+                          cx="14"
+                          cy="32"
+                          r="4"
+                          fill="none"
+                          stroke="#8d6c25"
+                          stroke-width="1.3"
+                          opacity="0.5"
+                        />
+                        <circle
+                          cx="12"
+                          cy="18"
+                          r="4"
+                          fill="none"
+                          stroke="#8d6c25"
+                          stroke-width="1.3"
+                          opacity="0.5"
+                        />
+                      </svg>
+                    </td>
+                  </tr>
+                </table>
+
+                <p
                   style="
-                    color: #c9a227;
-                    font-size: 12px;
-                    letter-spacing: 2px;
+                    margin: 20px 0 0;
+                    font-family: Arial, sans-serif;
+                    font-size: 11px;
+                    letter-spacing: 5px;
+                    color: #b8943b;
                     text-transform: uppercase;
                   "
-                  >Ticket Confirmed</span
                 >
-                <h1 style="color: #f8ecc7; font-size: 24px; margin: 10px 0 0">
+                  A Celebration Of Music
+                </p>
+
+                <!-- small ornamental divider -->
+                <table
+                  cellpadding="0"
+                  cellspacing="0"
+                  style="margin: 14px auto 0"
+                >
+                  <tr>
+                    <td
+                      style="
+                        width: 28px;
+                        height: 1px;
+                        background: #57451f;
+                        font-size: 0;
+                      "
+                    >
+                      &nbsp;
+                    </td>
+                    <td style="padding: 0 8px; color: #b8943b; font-size: 12px">
+                      &#10022;
+                    </td>
+                    <td
+                      style="
+                        width: 28px;
+                        height: 1px;
+                        background: #57451f;
+                        font-size: 0;
+                      "
+                    >
+                      &nbsp;
+                    </td>
+                  </tr>
+                </table>
+
+                <h1
+                  style="
+                    margin: 22px 0 5px;
+                    font-size: 34px;
+                    font-weight: normal;
+                    color: #f6df9b;
+                    letter-spacing: 1px;
+                  "
+                >
                   {{ event_name }}
                 </h1>
+
+                <p
+                  style="
+                    margin: 10px 0;
+                    font-family: Arial, sans-serif;
+                    font-size: 13px;
+                    letter-spacing: 4px;
+                    color: #c8a54a;
+                  "
+                >
+                  FILM IN CONCERT
+                </p>
+
+                <p
+                  style="
+                    margin-top: 20px;
+                    font-size: 12px;
+                    color: #9d8340;
+                    letter-spacing: 3px;
+                  "
+                >
+                  STORY OF THE SOUL &middot; MUSIC OF LOVE
+                </p>
               </td>
             </tr>
 
-            <!-- Greeting -->
+            <!-- DIVIDER -->
+
+            <tr>
+              <td style="padding: 0 35px">
+                <div style="height: 1px; background: #42351b"></div>
+              </td>
+            </tr>
+
+            <!-- GREETING -->
+
             <tr>
               <td
                 style="
-                  padding: 16px 32px 0;
-                  color: #d9c98a;
-                  font-size: 14px;
-                  line-height: 1.6;
+                  padding: 35px;
+                  font-family: Arial, sans-serif;
+                  font-size: 15px;
+                  line-height: 1.8;
+                  color: #d8c78c;
                 "
               >
-                Hi {{ buyer_name }},<br /><br />
-                Your payment has been verified and your seat is locked in. Your
-                printable ticket is attached to this email as a PDF — please
-                bring it with you (digital or printed) for entry.
+                Dear {{ buyer_name }},
+
+                <br /><br />
+
+                Your seat has been reserved. Your payment has been successfully
+                verified and your official event pass is ready.
+
+                <br /><br />
+
+                Please present this ticket confirmation at the entrance.
               </td>
             </tr>
 
-            <!-- Ticket code block -->
+            <!-- MAIN TICKET CODE -->
+
             <tr>
-              <td style="padding: 24px 32px 8px">
+              <td style="padding: 0 35px 30px">
                 <table
-                  role="presentation"
                   width="100%"
                   style="
-                    background-color: #0f0d09;
-                    border: 1px dashed #6b5b25;
-                    border-radius: 8px;
+                    background: #070604;
+                    border: 1px dashed #8d6c25;
+                    border-radius: 12px;
                   "
                 >
                   <tr>
-                    <td style="padding: 18px; text-align: center">
-                      <span
+                    <td align="center" style="padding: 30px">
+                      <p
                         style="
-                          color: #c9a227;
-                          font-size: 11px;
-                          letter-spacing: 2px;
-                          text-transform: uppercase;
+                          margin: 0 0 12px;
+                          font-family: Arial, sans-serif;
+                          font-size: 10px;
+                          letter-spacing: 4px;
+                          color: #b8943b;
                         "
-                        >Ticket Code</span
-                      ><br />
-                      <span
-                        style="
-                          color: #f8ecc7;
-                          font-size: 28px;
-                          font-weight: bold;
-                          letter-spacing: 6px;
-                        "
-                        >{{ ticket_code }}</span
                       >
+                        ENTRY PASS
+                      </p>
+
+                      <p
+                        style="
+                          margin: 0;
+                          font-family: &quot;Courier New&quot;, monospace;
+                          font-size: 32px;
+                          font-weight: bold;
+                          letter-spacing: 8px;
+                          color: #fff0bd;
+                        "
+                      >
+                        {{ ticket_code }}
+                      </p>
                     </td>
                   </tr>
                 </table>
               </td>
             </tr>
 
-            <!-- Event details -->
+            <!-- EVENT DETAILS -->
+
             <tr>
-              <td
-                style="
-                  padding: 20px 32px 8px;
-                  color: #d9c98a;
-                  font-size: 13px;
-                  line-height: 1.8;
-                "
-              >
-                <strong style="color: #f8ecc7">Date &amp; Time:</strong> {{
-                event_date }}<br />
-                <strong style="color: #f8ecc7">Venue:</strong> {{ venue }}
+              <td style="padding: 0 35px">
+                <table width="100%" cellpadding="0" cellspacing="0">
+                  <!-- DATE -->
+                  <tr>
+                    <td
+                      style="
+                        padding: 18px 0;
+                        border-top: 1px solid #292216;
+                        font-family: Arial, sans-serif;
+                        color: #d7c58b;
+                        font-size: 14px;
+                      "
+                    >
+                      <table cellpadding="0" cellspacing="0">
+                        <tr>
+                          <td
+                            style="
+                              width: 34px;
+                              vertical-align: top;
+                              padding-top: 2px;
+                            "
+                          >
+                            <svg
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <rect
+                                x="3"
+                                y="5"
+                                width="18"
+                                height="16"
+                                rx="2"
+                                stroke="#c8a54a"
+                                stroke-width="1.6"
+                              />
+                              <path
+                                d="M3 9H21"
+                                stroke="#c8a54a"
+                                stroke-width="1.6"
+                              />
+                              <path
+                                d="M8 3V6"
+                                stroke="#c8a54a"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                              />
+                              <path
+                                d="M16 3V6"
+                                stroke="#c8a54a"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                              />
+                              <rect
+                                x="6.5"
+                                y="12"
+                                width="2.5"
+                                height="2.5"
+                                fill="#c8a54a"
+                              />
+                              <rect
+                                x="10.75"
+                                y="12"
+                                width="2.5"
+                                height="2.5"
+                                fill="#c8a54a"
+                              />
+                              <rect
+                                x="15"
+                                y="12"
+                                width="2.5"
+                                height="2.5"
+                                fill="#c8a54a"
+                              />
+                            </svg>
+                          </td>
+                          <td>
+                            <span
+                              style="
+                                font-size: 11px;
+                                letter-spacing: 3px;
+                                color: #b8943b;
+                              "
+                            >
+                              DATE
+                            </span>
+                            <br />
+                            {{ event_date }}
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+
+                  <!-- VENUE -->
+                  <tr>
+                    <td
+                      style="
+                        padding: 18px 0;
+                        border-top: 1px solid #292216;
+                        font-family: Arial, sans-serif;
+                        color: #d7c58b;
+                        font-size: 14px;
+                      "
+                    >
+                      <table cellpadding="0" cellspacing="0">
+                        <tr>
+                          <td
+                            style="
+                              width: 34px;
+                              vertical-align: top;
+                              padding-top: 2px;
+                            "
+                          >
+                            <svg
+                              width="18"
+                              height="22"
+                              viewBox="0 0 24 30"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M12 2C6.5 2 2 6.5 2 12c0 8 10 16 10 16s10-8 10-16c0-5.5-4.5-10-10-10z"
+                                stroke="#c8a54a"
+                                stroke-width="1.6"
+                              />
+                              <circle
+                                cx="12"
+                                cy="12"
+                                r="3.5"
+                                stroke="#c8a54a"
+                                stroke-width="1.6"
+                              />
+                            </svg>
+                          </td>
+                          <td>
+                            <span
+                              style="
+                                font-size: 11px;
+                                letter-spacing: 3px;
+                                color: #b8943b;
+                              "
+                            >
+                              VENUE
+                            </span>
+                            <br />
+                            {{ venue }}
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+
+                  <!-- TICKET TYPE -->
+                  <tr>
+                    <td
+                      style="
+                        padding: 18px 0;
+                        border-top: 1px solid #292216;
+                        font-family: Arial, sans-serif;
+                        color: #d7c58b;
+                        font-size: 14px;
+                      "
+                    >
+                      <table cellpadding="0" cellspacing="0">
+                        <tr>
+                          <td
+                            style="
+                              width: 34px;
+                              vertical-align: top;
+                              padding-top: 2px;
+                            "
+                          >
+                            <svg
+                              width="22"
+                              height="20"
+                              viewBox="0 0 26 22"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M2 8a2.2 2.2 0 010-4V3a1 1 0 011-1h18a1 1 0 011 1v1a2.2 2.2 0 010 4v0a2.2 2.2 0 010 4v1a1 1 0 01-1 1H3a1 1 0 01-1-1v-1a2.2 2.2 0 010-4z"
+                                stroke="#c8a54a"
+                                stroke-width="1.5"
+                              />
+                              <path
+                                d="M15 2v18"
+                                stroke="#c8a54a"
+                                stroke-width="1.5"
+                                stroke-dasharray="2 2"
+                              />
+                            </svg>
+                          </td>
+                          <td>
+                            <span
+                              style="
+                                font-size: 11px;
+                                letter-spacing: 3px;
+                                color: #b8943b;
+                              "
+                            >
+                              TICKET TYPE
+                            </span>
+                            <br />
+                            {{ admission_type }}
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
               </td>
             </tr>
 
-            <!-- Footer -->
+            <!-- ORGANIZER -->
+
             <tr>
-              <td style="padding: 28px 32px 32px; text-align: center">
-                <p style="color: #6b5b25; font-size: 11px; margin: 0">
-                  This ticket is non-transferable. Please carry a valid ID
-                  matching the name on the ticket.
+              <td align="center" style="padding: 35px; background: #090806">
+                <p
+                  style="
+                    margin: 0 0 12px;
+                    font-family: Arial, sans-serif;
+                    font-size: 10px;
+                    letter-spacing: 4px;
+                    color: #80621c;
+                  "
+                >
+                  PRESENTED BY
+                </p>
+
+                <p
+                  style="
+                    margin: 0;
+                    font-family: Arial, sans-serif;
+                    font-size: 14px;
+                    color: #d6b85a;
+                  "
+                >
+                  {{ organizer_names }}
                 </p>
               </td>
             </tr>
 
+            <!-- FOOTER -->
+
             <tr>
-              <td
-                style="
-                  background: linear-gradient(180deg, #f3d576, #c9a227);
-                  height: 4px;
-                  font-size: 0;
-                  line-height: 0;
-                "
-              >
+              <td align="center" style="padding: 30px 30px 12px">
+                <svg
+                  width="26"
+                  height="30"
+                  viewBox="0 0 26 30"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M13 1l11 4v8c0 8-5.5 13.5-11 16C7.5 26.5 2 21 2 13V5l11-4z"
+                    stroke="#8d6c25"
+                    stroke-width="1.4"
+                  />
+                  <path
+                    d="M13 8l1.9 4 4.4.4-3.3 3 1 4.3-4-2.4-4 2.4 1-4.3-3.3-3 4.4-.4L13 8z"
+                    fill="#8d6c25"
+                  />
+                </svg>
+              </td>
+            </tr>
+
+            <tr>
+              <td align="center" style="padding: 0 30px 30px">
+                <p
+                  style="
+                    margin: 0;
+                    font-family: Arial, sans-serif;
+                    font-size: 11px;
+                    line-height: 1.8;
+                    color: #806c3d;
+                  "
+                >
+                  This ticket is non-transferable.<br />
+                  Please carry a valid identification document.
+                </p>
+              </td>
+            </tr>
+
+            <!-- GOLD END -->
+
+            <tr>
+              <td style="height: 5px; background: #d6ad42; font-size: 0">
                 &nbsp;
               </td>
             </tr>
           </table>
+
+          <p
+            style="
+              font-family: Arial, sans-serif;
+              font-size: 11px;
+              color: #5d4b25;
+              margin-top: 20px;
+            "
+          >
+            {{ event_name }} &middot; Official Event Ticket
+          </p>
         </td>
       </tr>
     </table>

@@ -1,7 +1,4 @@
-{% extends "dashboard/base.html" %}
-
-{% block title %}Upload Slips{% endblock %}
-
+{% extends "dashboard/base.html" %} {% block title %}Upload Slips{% endblock %}
 {% block content %}
 <header class="page-head">
   <h1>Upload Slips</h1>
@@ -10,16 +7,42 @@
 
 <div class="control-row">
   <div class="tabs" role="tablist" aria-label="Filter by status">
-    <a class="tab {% if status_filter == 'all' %}is-active{% endif %}" href="?status=all">All</a>
-    <a class="tab {% if status_filter == 'pending' %}is-active{% endif %}" href="?status=pending">Pending</a>
-    <a class="tab {% if status_filter == 'confirmed' %}is-active{% endif %}" href="?status=confirmed">Confirmed</a>
-    <a class="tab {% if status_filter == 'hold' %}is-active{% endif %}" href="?status=hold">Hold</a>
-    <a class="tab {% if status_filter == 'rejected' %}is-active{% endif %}" href="?status=rejected">Rejected</a>
+    <a
+      class="tab {% if status_filter == 'all' %}is-active{% endif %}"
+      href="?status=all"
+      >All</a
+    >
+    <a
+      class="tab {% if status_filter == 'pending' %}is-active{% endif %}"
+      href="?status=pending"
+      >Pending</a
+    >
+    <a
+      class="tab {% if status_filter == 'confirmed' %}is-active{% endif %}"
+      href="?status=confirmed"
+      >Confirmed</a
+    >
+    <a
+      class="tab {% if status_filter == 'hold' %}is-active{% endif %}"
+      href="?status=hold"
+      >Hold</a
+    >
+    <a
+      class="tab {% if status_filter == 'rejected' %}is-active{% endif %}"
+      href="?status=rejected"
+      >Rejected</a
+    >
   </div>
 
   <form method="get" class="search-wrap">
-    <input type="hidden" name="status" value="{{ status_filter }}">
-    <input type="text" name="q" value="{{ search }}" placeholder="Search by email…" autocomplete="off">
+    <input type="hidden" name="status" value="{{ status_filter }}" />
+    <input
+      type="text"
+      name="q"
+      value="{{ search }}"
+      placeholder="Search by email…"
+      autocomplete="off"
+    />
   </form>
 </div>
 
@@ -30,6 +53,7 @@
         <th>Buyer</th>
         <th>Uploaded</th>
         <th>Slip</th>
+        <th>Ticket Type</th>
         <th>Status</th>
         <th class="col-actions">Actions</th>
       </tr>
@@ -43,7 +67,8 @@
         </td>
         <td class="cell-meta">{{ t.created_at|date:"M j, H:i" }}</td>
         <td>
-          <button class="view-slip-btn"
+          <button
+            class="view-slip-btn"
             data-view
             data-id="{{ t.id }}"
             data-name="{{ t.buyer_name }}"
@@ -52,55 +77,127 @@
             data-status="{{ t.status }}"
             data-status-label="{{ t.get_status_display }}"
             data-code="{{ t.ticket_code|default:'' }}"
-            data-slip="{{ t.slip_image.url }}">View slip</button>
+            data-slip="{{ t.slip_image.url }}"
+          >
+            View slip
+          </button>
         </td>
-        <td><span class="status-badge status-{{ t.status }}">{{ t.get_status_display }}</span></td>
+        <td>
+          <div class="cell-meta">{{ t.ticket_type|upper }}</div>
+        </td>
+
+        <td>
+          <span class="status-badge status-{{ t.status }}"
+            >{{ t.get_status_display }}</span
+          >
+        </td>
         <td>
           <div class="action-cell">
-            <button class="mini-action confirm" data-act
-              data-id="{{ t.id }}" data-target="confirmed"
-              data-name="{{ t.buyer_name }}" data-email="{{ t.buyer_email }}"
-              data-date="{{ t.created_at|date:'M j, H:i' }}" data-status="{{ t.status }}"
-              data-status-label="{{ t.get_status_display }}" data-code="{{ t.ticket_code|default:'' }}"
+            <button
+              class="mini-action confirm"
+              data-act
+              data-id="{{ t.id }}"
+              data-target="confirmed"
+              data-name="{{ t.buyer_name }}"
+              data-email="{{ t.buyer_email }}"
+              data-date="{{ t.created_at|date:'M j, H:i' }}"
+              data-status="{{ t.status }}"
+              data-status-label="{{ t.get_status_display }}"
+              data-code="{{ t.ticket_code|default:'' }}"
               data-slip="{{ t.slip_image.url }}"
-              {% if t.status == 'confirmed' %}disabled{% endif %}>Confirm</button>
+              {%
+              if
+              t.status=""
+              ="confirmed"
+              %}disabled{%
+              endif
+              %}
+            >
+              Confirm
+            </button>
 
-            <button class="mini-action pending" data-act
-              data-id="{{ t.id }}" data-target="pending"
-              data-name="{{ t.buyer_name }}" data-email="{{ t.buyer_email }}"
-              data-date="{{ t.created_at|date:'M j, H:i' }}" data-status="{{ t.status }}"
-              data-status-label="{{ t.get_status_display }}" data-code="{{ t.ticket_code|default:'' }}"
+            <button
+              class="mini-action pending"
+              data-act
+              data-id="{{ t.id }}"
+              data-target="pending"
+              data-name="{{ t.buyer_name }}"
+              data-email="{{ t.buyer_email }}"
+              data-date="{{ t.created_at|date:'M j, H:i' }}"
+              data-status="{{ t.status }}"
+              data-status-label="{{ t.get_status_display }}"
+              data-code="{{ t.ticket_code|default:'' }}"
               data-slip="{{ t.slip_image.url }}"
-              {% if t.status == 'pending' %}disabled{% endif %}>Pending</button>
+              {%
+              if
+              t.status=""
+              ="pending"
+              %}disabled{%
+              endif
+              %}
+            >
+              Pending
+            </button>
 
-            <button class="mini-action hold" data-act
-              data-id="{{ t.id }}" data-target="hold"
-              data-name="{{ t.buyer_name }}" data-email="{{ t.buyer_email }}"
-              data-date="{{ t.created_at|date:'M j, H:i' }}" data-status="{{ t.status }}"
-              data-status-label="{{ t.get_status_display }}" data-code="{{ t.ticket_code|default:'' }}"
+            <button
+              class="mini-action hold"
+              data-act
+              data-id="{{ t.id }}"
+              data-target="hold"
+              data-name="{{ t.buyer_name }}"
+              data-email="{{ t.buyer_email }}"
+              data-date="{{ t.created_at|date:'M j, H:i' }}"
+              data-status="{{ t.status }}"
+              data-status-label="{{ t.get_status_display }}"
+              data-code="{{ t.ticket_code|default:'' }}"
               data-slip="{{ t.slip_image.url }}"
-              {% if t.status == 'hold' %}disabled{% endif %}>Hold</button>
+              {%
+              if
+              t.status=""
+              ="hold"
+              %}disabled{%
+              endif
+              %}
+            >
+              Hold
+            </button>
 
-            <button class="mini-action reject" data-act
-              data-id="{{ t.id }}" data-target="rejected"
-              data-name="{{ t.buyer_name }}" data-email="{{ t.buyer_email }}"
-              data-date="{{ t.created_at|date:'M j, H:i' }}" data-status="{{ t.status }}"
-              data-status-label="{{ t.get_status_display }}" data-code="{{ t.ticket_code|default:'' }}"
+            <button
+              class="mini-action reject"
+              data-act
+              data-id="{{ t.id }}"
+              data-target="rejected"
+              data-name="{{ t.buyer_name }}"
+              data-email="{{ t.buyer_email }}"
+              data-date="{{ t.created_at|date:'M j, H:i' }}"
+              data-status="{{ t.status }}"
+              data-status-label="{{ t.get_status_display }}"
+              data-code="{{ t.ticket_code|default:'' }}"
               data-slip="{{ t.slip_image.url }}"
-              {% if t.status == 'rejected' %}disabled{% endif %}>Reject</button>
+              {%
+              if
+              t.status=""
+              ="rejected"
+              %}disabled{%
+              endif
+              %}
+            >
+              Reject
+            </button>
           </div>
         </td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
-  <p class="empty-state" {% if tickets %}hidden{% endif %}>No submissions match this view.</p>
+  <p class="empty-state" {% if tickets %}hidden{% endif %}>
+    No submissions match this view.
+  </p>
 </div>
-{% endblock %}
-
-{% block extra_js %}
+{% endblock %} {% block extra_js %}
 <script>
   window.STATUS_UPDATE_URL_TEMPLATE = "{% url 'update_ticket_status' 999999 %}";
-  window.NEXT_URL = "{{ request.path }}?status={{ status_filter }}{% if search %}&q={{ search }}{% endif %}";
+  window.NEXT_URL =
+    "{{ request.path }}?status={{ status_filter }}{% if search %}&q={{ search }}{% endif %}";
 </script>
 {% endblock %}
