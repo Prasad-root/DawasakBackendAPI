@@ -42,11 +42,10 @@ EMAIL_HOST_USER = 'info.centryxit@gmail.com'
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD')
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['https://dawasakbackendapi-production.up.railway.app']
 
 
 CORS_ALLOWED_ORIGINS = [
-    'https://dawasakbackendapi-production.up.railway.app',
     "https://dawasak.centryxit.com",
 ]
 
