@@ -12,7 +12,7 @@ def service_indicators(state:str,service:str):
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # DEVELOPMENT MODES
-PRODUCTION = env.bool('PRODUCTION', default=False)
+PRODUCTION = env.bool('PRODUCTION', default=True)
 DEBUG = env.bool('DEBUG', default=not PRODUCTION)
 
 
