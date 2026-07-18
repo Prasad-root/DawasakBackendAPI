@@ -47,8 +47,13 @@ if PRODUCTION:
         "https://dawasakbackendapi-production.up.railway.app",
         "https://dawasak.centryxit.com",
     ]
+    CORS_ALLOWED_ORIGINS = [
+        "https://dawasak.centryxit.com",
+        "http://localhost:5173",
+    ]
 else:
     CSRF_TRUSTED_ORIGINS = ["http://localhost:8000", "http://127.0.0.1:8000"]
+    CORS_ALLOW_ALL_ORIGINS = True
 
 
 INSTALLED_APPS = [
@@ -161,9 +166,9 @@ if PRODUCTION:
     AWS_ENDPOINT_URL = env('AWS_ENDPOINT_URL')
     AWS_DEFAULT_REGION = env('AWS_DEFAULT_REGION')
     AWS_DEFAULT_REGION = env('AWS_DEFAULT_REGION')
-    AWS_S3_ADDRESSING_STYLE = 'path'   # Railway doesn't support wildcard subdomains
-    AWS_DEFAULT_ACL = None             # bucket is private
-    AWS_QUERYSTRING_AUTH = True        # serve files via presigned URLs
+    AWS_S3_ADDRESSING_STYLE = 'path'
+    AWS_DEFAULT_ACL = None
+    AWS_QUERYSTRING_AUTH = True
 else:
     service_indicators('DEVELOPMENT',"Media Storage")
     MEDIA_URL = "media/"
