@@ -44,14 +44,12 @@ else:
 
 
 if PRODUCTION:
-    CORS_ALLOWED_ORIGINS = [
+    CSRF_TRUSTED_ORIGINS = [
+        "https://dawasakbackendapi-production.up.railway.app",
         "https://dawasak.centryxit.com",
     ]
 else:
-    CORS_ALLOWED_ORIGINS = [
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ]
+    CSRF_TRUSTED_ORIGINS = ["http://localhost:8000", "http://127.0.0.1:8000"]
 
 
 INSTALLED_APPS = [
