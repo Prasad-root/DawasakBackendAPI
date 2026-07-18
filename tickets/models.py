@@ -21,6 +21,17 @@ class TicketRequest(models.Model):
 
     class Meta:
         ordering = ['-created_at']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['buyer_email'],
+                condition=models.Q(~models.Q(status='rejected')),
+                name='unique_active_buyer_email',
+            )
+        ]
 
     def __str__(self):
         return f"{self.buyer_name} ({self.buyer_email}) - {self.ticket_type} - {self.status}"
+    
+
+
+    

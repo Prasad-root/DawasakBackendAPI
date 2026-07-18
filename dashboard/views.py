@@ -78,7 +78,7 @@ def dashboard_home(request):
 
 @login_required
 def upload_slips_list(request):
-    status_filter = request.GET.get('status', 'all')
+    status_filter = request.GET.get('status', 'pending')
     search = request.GET.get('q', '')
 
     tickets = TicketRequest.objects.all()
@@ -99,7 +99,7 @@ def upload_slips_list(request):
 
 @login_required
 def issued_tickets_list(request):
-    status_filter = request.GET.get('status', 'all')
+    status_filter = request.GET.get('status', 'confirmed')
     search = request.GET.get('q', '')
 
     tickets = TicketRequest.objects.exclude(ticket_code__isnull=True)
@@ -116,7 +116,6 @@ def issued_tickets_list(request):
         **_nav_counts(),
     }
     return render(request, 'dashboard/issued_tickets.html', context)
-
 
 @login_required
 def update_ticket_status(request, ticket_id):

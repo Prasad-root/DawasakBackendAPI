@@ -93,6 +93,7 @@
         </td>
         <td>
           <div class="action-cell">
+            {% if t.status != "confirmed" %}
             <button
               class="mini-action confirm"
               data-act
@@ -105,17 +106,10 @@
               data-status-label="{{ t.get_status_display }}"
               data-code="{{ t.ticket_code|default:'' }}"
               data-slip="{{ t.slip_image.url }}"
-              {%
-              if
-              t.status=""
-              ="confirmed"
-              %}disabled{%
-              endif
-              %}
             >
               Confirm
             </button>
-
+            {% endif %} {% if t.status != "pending" %}
             <button
               class="mini-action pending"
               data-act
@@ -128,17 +122,10 @@
               data-status-label="{{ t.get_status_display }}"
               data-code="{{ t.ticket_code|default:'' }}"
               data-slip="{{ t.slip_image.url }}"
-              {%
-              if
-              t.status=""
-              ="pending"
-              %}disabled{%
-              endif
-              %}
             >
               Pending
             </button>
-
+            {% endif %} {% if t.status != "hold" %}
             <button
               class="mini-action hold"
               data-act
@@ -151,17 +138,10 @@
               data-status-label="{{ t.get_status_display }}"
               data-code="{{ t.ticket_code|default:'' }}"
               data-slip="{{ t.slip_image.url }}"
-              {%
-              if
-              t.status=""
-              ="hold"
-              %}disabled{%
-              endif
-              %}
             >
               Hold
             </button>
-
+            {% endif %} {% if t.status != "rejected" %}
             <button
               class="mini-action reject"
               data-act
@@ -174,16 +154,10 @@
               data-status-label="{{ t.get_status_display }}"
               data-code="{{ t.ticket_code|default:'' }}"
               data-slip="{{ t.slip_image.url }}"
-              {%
-              if
-              t.status=""
-              ="rejected"
-              %}disabled{%
-              endif
-              %}
             >
               Reject
             </button>
+            {% endif %}
           </div>
         </td>
       </tr>
