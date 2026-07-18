@@ -42,7 +42,6 @@ if PRODUCTION:
 else:
     ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
 
-
 if PRODUCTION:
     CSRF_TRUSTED_ORIGINS = [
         "https://dawasakbackendapi-production.up.railway.app",
@@ -158,10 +157,10 @@ if PRODUCTION:
 
     AWS_ACCESS_KEY_ID = env('ACCESS_KEY_ID')
     AWS_SECRET_ACCESS_KEY = env('SECRET_ACCESS_KEY')
-    AWS_STORAGE_BUCKET_NAME = env('AWS_S3_BUCKET_NAME')
-    AWS_S3_ENDPOINT_URL = env('AWS_ENDPOINT_URL')
-    AWS_S3_REGION_NAME = env('AWS_DEFAULT_REGION')
-    AWS_S3_ADDRESSIAME = env('AWS_DEFAULT_REGION')
+    AWS_S3_BUCKET_NAME = env('AWS_S3_BUCKET_NAME')
+    AWS_ENDPOINT_URL = env('AWS_ENDPOINT_URL')
+    AWS_DEFAULT_REGION = env('AWS_DEFAULT_REGION')
+    AWS_DEFAULT_REGION = env('AWS_DEFAULT_REGION')
     AWS_S3_ADDRESSING_STYLE = 'path'   # Railway doesn't support wildcard subdomains
     AWS_DEFAULT_ACL = None             # bucket is private
     AWS_QUERYSTRING_AUTH = True        # serve files via presigned URLs
