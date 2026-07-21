@@ -18,7 +18,7 @@ def send_ticket_confirmation_email(
         'event_name': event_name,
         'event_date': event_date,
         'venue': venue,
-        'admission_type': admission_type,
+        'admission_type': f"{ticket.ticket_type.upper()} Admission",
         'organizer_names': organizer_names,
     }
 
