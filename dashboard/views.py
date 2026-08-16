@@ -5,6 +5,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.core.mail import send_mail
 from django.contrib import messages
 from django.conf import settings
+from django.db.models import Q
 from django.utils import timezone
 import random
 import logging
@@ -102,11 +103,11 @@ def issued_tickets_list(request):
     status_filter = request.GET.get('status', 'confirmed')
     search = request.GET.get('q', '')
 
-    tickets = TicketRequest.objects.exclude(ticket_code__isnull=True)
+    tickets = TicketRequest.objects.select_related('confirmed_by').exclude(ticket_code__isnull=True)
     if status_filter != 'all':
         tickets = tickets.filter(status=status_filter)
     if search:
-        tickets = tickets.filter(buyer_email__icontains=search) | tickets.filter(ticket_code__icontains=search)
+        tickets = tickets.filter(Q(buyer_email__icontains=search) | Q(ticket_code__icontains=search))
 
     context = {
         'active_page': 'tickets',
