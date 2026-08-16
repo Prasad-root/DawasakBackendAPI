@@ -4,24 +4,329 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% block title %}Dashboard{% endblock %} — දවසක් Admin</title>
+    <title>{% block title %}Dashboard{% endblock %}-දවසක් Admin</title>
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="{% static 'dashboard/img/favicon.png' %}"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="{% static 'dashboard/img/favicon.png' %}"
+    />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="{% static 'dashboard/css/dashboard.css' %}" />
+
+    <style>
+      /* ---------- Brand block: fix "ADMIN CONSOLE" placement ---------- */
+      .brand {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .brand-logo {
+        max-width: 190px;
+        height: auto;
+        display: block;
+      }
+
+      .brand-sub {
+        display: block;
+        margin-top: 2px;
+        padding-left: 4px;
+        font-family: "Inter", sans-serif;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #a8987a;
+      }
+
+      /* ---------- Mobile nav toggle button (hidden on desktop) ---------- */
+      .nav-toggle {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid rgba(212, 175, 90, 0.3);
+        background: rgba(255, 255, 255, 0.03);
+        color: #f0c84a;
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .mobile-topbar {
+        display: none;
+      }
+
+      .sidebar-close {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid rgba(212, 175, 90, 0.3);
+        background: rgba(255, 255, 255, 0.04);
+        color: #f0c84a;
+        font-size: 16px;
+        cursor: pointer;
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 2;
+      }
+
+      /* ============================================================
+         Breakpoint: tablet / small desktop
+         ============================================================ */
+      @media (max-width: 1024px) {
+        .table-wrap {
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .deck-table {
+          min-width: 760px;
+        }
+      }
+
+      /* ============================================================
+         Breakpoint: mobile — sidebar becomes an off-canvas drawer
+         ============================================================ */
+      @media (max-width: 860px) {
+        html,
+        body {
+          overflow-x: hidden;
+        }
+
+        body.sidebar-open {
+          overflow: hidden;
+        }
+
+        .app-shell {
+          display: block !important;
+        }
+
+        .mobile-topbar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 14px 18px;
+          background: #0c0a07;
+          border-bottom: 1px solid rgba(212, 175, 90, 0.2);
+          position: sticky;
+          top: 0;
+          z-index: 40;
+        }
+
+        .mobile-topbar .brand-logo {
+          max-width: 120px;
+        }
+
+        .nav-toggle {
+          display: flex;
+        }
+
+        .sidebar-scrim {
+          display: none;
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.65);
+          z-index: 9998;
+          opacity: 0;
+          transition: opacity 0.25s ease;
+        }
+
+        .sidebar-scrim.is-visible {
+          display: block;
+          opacity: 1;
+        }
+
+        .sidebar {
+          position: fixed !important;
+          top: 0 !important;
+          left: 0 !important;
+          height: 100vh !important;
+          width: 280px !important;
+          max-width: 82vw;
+          margin: 0 !important;
+          transform: translateX(-100%);
+          transition: transform 0.25s ease;
+          z-index: 9999 !important;
+          overflow-y: auto;
+          overflow-x: hidden;
+          box-sizing: border-box !important;
+          box-shadow: 20px 0 50px rgba(0, 0, 0, 0.6);
+          background: linear-gradient(
+            165deg,
+            #17130d 0%,
+            #0c0a07 100%
+          ) !important;
+          border-right: 1px solid rgba(212, 175, 90, 0.25);
+
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: stretch !important;
+          padding: 64px 18px 24px !important;
+          gap: 0 !important;
+        }
+
+        .sidebar.is-open {
+          transform: translateX(0);
+        }
+
+        .sidebar .brand {
+          display: none; /* logo already shown in mobile-topbar */
+        }
+
+        .sidebar-close {
+          display: flex;
+        }
+
+        /* ---- Nav list: force a clean vertical stack, full width ---- */
+        .sidebar .side-nav {
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 4px !important;
+          width: 100% !important;
+          margin: 0 0 20px 0 !important;
+        }
+
+        .sidebar .side-nav .nav-item {
+          display: flex !important;
+          flex-direction: row !important;
+          align-items: center !important;
+          gap: 10px !important;
+          width: 100% !important;
+          box-sizing: border-box !important;
+          padding: 12px 14px !important;
+          margin: 0 !important;
+          border-radius: 8px !important;
+          font-size: 14px !important;
+          line-height: 1.3 !important;
+          white-space: nowrap !important;
+          color: #c9b98a !important;
+          text-decoration: none !important;
+          background: transparent !important;
+        }
+
+        .sidebar .side-nav .nav-item.is-active {
+          background: rgba(240, 200, 74, 0.08) !important;
+          color: #f0c84a !important;
+        }
+
+        .sidebar .side-nav .nav-item .nav-count {
+          margin-left: auto !important;
+        }
+
+        /* ---- Sign-out chip: pinned to bottom, full width, not clipped ---- */
+        .sidebar .logout-form {
+          margin-top: auto !important;
+          width: 100% !important;
+        }
+
+        .sidebar .logout-form .admin-chip-btn {
+          width: 100% !important;
+          box-sizing: border-box !important;
+          justify-content: center !important;
+        }
+
+        .deck-main {
+          padding: 20px 16px 60px;
+        }
+
+        .page-head h1 {
+          font-size: 22px;
+        }
+
+        .control-row {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 12px;
+        }
+
+        .tabs {
+          overflow-x: auto;
+          white-space: nowrap;
+        }
+
+        .search-wrap input {
+          width: 100%;
+          box-sizing: border-box;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .deck-table {
+          min-width: 680px;
+          font-size: 12.5px;
+        }
+
+        .mini-action {
+          padding: 6px 10px;
+          font-size: 11px;
+        }
+      }
+    </style>
   </head>
   <body>
     <div class="reel-strip" aria-hidden="true"></div>
 
     {% csrf_token %}
 
+    <!-- ============ MOBILE TOP BAR (hidden on desktop) ============ -->
+    <div class="mobile-topbar">
+      <img
+        class="brand-logo"
+        src="{% static 'dashboard/img/logo.png' %}"
+        alt="දවසක්"
+      />
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Open menu"
+        aria-controls="sidebar"
+        aria-expanded="false"
+      >
+        &#9776;
+      </button>
+    </div>
+
+    <!-- Dark overlay behind the drawer on mobile -->
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
     <div class="app-shell">
       <!-- ============ SIDEBAR ============ -->
-      <aside class="sidebar">
+      <aside class="sidebar" id="sidebar">
+        <button
+          type="button"
+          class="sidebar-close"
+          id="sidebarClose"
+          aria-label="Close menu"
+        >
+          &#10005;
+        </button>
+
         <div class="brand">
-          <span class="brand-mark">දවසක්</span>
+          <img
+            class="brand-logo"
+            src="{% static 'dashboard/img/logo.png' %}"
+            alt="දවසක්"
+          />
           <span class="brand-sub">Admin Console</span>
         </div>
 
@@ -153,6 +458,53 @@
     </div>
 
     <script src="{% static 'dashboard/js/dashboard.js' %}"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const toggleBtn = document.getElementById("navToggle");
+        const closeBtn = document.getElementById("sidebarClose");
+        const sidebar = document.getElementById("sidebar");
+        const scrim = document.getElementById("sidebarScrim");
+
+        if (!toggleBtn || !sidebar || !scrim) return;
+
+        function openSidebar() {
+          sidebar.classList.add("is-open");
+          scrim.classList.add("is-visible");
+          document.body.classList.add("sidebar-open");
+          toggleBtn.setAttribute("aria-expanded", "true");
+        }
+
+        function closeSidebar() {
+          sidebar.classList.remove("is-open");
+          scrim.classList.remove("is-visible");
+          document.body.classList.remove("sidebar-open");
+          toggleBtn.setAttribute("aria-expanded", "false");
+        }
+
+        toggleBtn.addEventListener("click", () => {
+          sidebar.classList.contains("is-open")
+            ? closeSidebar()
+            : openSidebar();
+        });
+
+        if (closeBtn) closeBtn.addEventListener("click", closeSidebar);
+        scrim.addEventListener("click", closeSidebar);
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && sidebar.classList.contains("is-open")) {
+            closeSidebar();
+          }
+        });
+
+        sidebar.querySelectorAll("a.nav-item").forEach((link) => {
+          link.addEventListener("click", closeSidebar);
+        });
+
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 860) closeSidebar();
+        });
+      });
+    </script>
     {% block extra_js %}{% endblock %}
   </body>
 </html>
