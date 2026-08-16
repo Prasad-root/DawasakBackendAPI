@@ -6,6 +6,8 @@ from django.core.mail import send_mail
 from django.contrib import messages
 from django.conf import settings
 from django.db.models import Q
+from django.http import JsonResponse
+from django.views.decorators.http import require_POST
 from django.utils import timezone
 import random
 import logging
@@ -118,6 +120,7 @@ def issued_tickets_list(request):
     }
     return render(request, 'dashboard/issued_tickets.html', context)
 
+
 @login_required
 def update_ticket_status(request, ticket_id):
     if request.method != 'POST':
@@ -151,6 +154,28 @@ def update_ticket_status(request, ticket_id):
 
     next_url = request.POST.get('next') or 'dashboard_home'
     return redirect(next_url)
+
+
+@login_required
+@require_POST
+def mark_ticket_used(request, ticket_id):
+    ticket = get_object_or_404(TicketRequest, id=ticket_id)
+
+    if ticket.status != 'confirmed':
+        return JsonResponse(
+            {'ok': False, 'error': 'Only confirmed tickets can be marked as used.'},
+            status=400,
+        )
+
+    ticket.is_used = not ticket.is_used
+    ticket.used_at = timezone.now() if ticket.is_used else None
+    ticket.save(update_fields=['is_used', 'used_at'])
+
+    return JsonResponse({
+        'ok': True,
+        'is_used': ticket.is_used,
+        'used_at': ticket.used_at.strftime('%b %-d, %H:%M') if ticket.used_at else None,
+    })
 
 
 def root_redirect(request):

@@ -9,4 +9,5 @@ urlpatterns = [
     path('upload-slips/', views.upload_slips_list, name='upload_slips_list'),
     path('issued-tickets/', views.issued_tickets_list, name='issued_tickets_list'),
     path('tickets/<int:ticket_id>/status/', views.update_ticket_status, name='update_ticket_status'),
+    path('issued-tickets/<int:ticket_id>/mark-used/', views.mark_ticket_used, name='mark_ticket_used'),
 ]

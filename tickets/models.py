@@ -19,6 +19,9 @@ class TicketRequest(models.Model):
     confirmed_at = models.DateTimeField(null=True, blank=True)
     confirmed_by = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL)
 
+    is_used = models.BooleanField(default=False)
+    used_at = models.DateTimeField(null=True, blank=True)
+
     class Meta:
         ordering = ['-created_at']
         constraints = [
@@ -31,7 +34,3 @@ class TicketRequest(models.Model):
 
     def __str__(self):
         return f"{self.buyer_name} ({self.buyer_email}) - {self.ticket_type} - {self.status}"
-    
-
-
-    

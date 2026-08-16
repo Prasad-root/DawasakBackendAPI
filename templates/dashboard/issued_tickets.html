@@ -1,5 +1,4 @@
-{% extends "dashboard/base.html" %}
-{% block title %}Issued Tickets{% endblock %}
+{% extends "dashboard/base.html" %} {% block title %}Issued Tickets{% endblock%}
 {% block content %}
 <header class="page-head">
   <h1>Issued Tickets</h1>
@@ -46,12 +45,13 @@
         <th>Confirmed by</th>
         <th>Slip</th>
         <th>Status</th>
+        <th>Entry</th>
         <th class="col-actions">Actions</th>
       </tr>
     </thead>
     <tbody>
       {% for t in tickets %}
-      <tr>
+      <tr data-ticket-row="{{ t.id }}">
         <td>
           <div class="cell-email">{{ t.buyer_name }}</div>
           <div class="cell-meta">{{ t.buyer_email }}</div>
@@ -78,6 +78,24 @@
           <span class="status-badge status-{{ t.status }}"
             >{{ t.get_status_display }}</span
           >
+        </td>
+        <td>
+          {% if t.status == 'confirmed' %}
+          <button
+            class="mini-action entry-toggle {% if t.is_used %}used{% else %}unused{% endif %}"
+            data-mark-used
+            data-id="{{ t.id }}"
+          >
+            <span data-entry-label
+              >{% if t.is_used %}Used ✓{% else %}Mark used{% endif %}</span
+            >
+          </button>
+          <div class="cell-meta" data-used-at>
+            {% if t.used_at %}{{ t.used_at|date:'M j, H:i' }}{% endif %}
+          </div>
+          {% else %}
+          <span class="cell-meta">—</span>
+          {% endif %}
         </td>
         <td>
           <div class="action-cell">
@@ -128,5 +146,67 @@
 <script>
   window.NEXT_URL =
     "{{ request.path }}?status={{ status_filter }}{% if search %}&q={{ search }}{% endif %}";
+  function getCookie(name) {
+    const match = document.cookie.match(
+      new RegExp("(^| )" + name + "=([^;]+)"),
+    );
+    return match ? decodeURIComponent(match[2]) : null;
+  }
+  const CSRF_TOKEN = getCookie("csrftoken");
+  const MARK_USED_URL_TEMPLATE = "{% url 'mark_ticket_used' 0 %}";
+  function markUsedUrl(id) {
+    return MARK_USED_URL_TEMPLATE.replace("/0/", "/" + id + "/");
+  }
+
+  document.querySelectorAll("[data-mark-used]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const id = btn.dataset.id;
+      const label = btn.querySelector("[data-entry-label]");
+      const row = btn.closest("tr");
+      const usedAtCell = row.querySelector("[data-used-at]");
+
+      btn.disabled = true;
+      const previousText = label.textContent;
+      label.textContent = "…";
+
+      try {
+        const res = await fetch(markUsedUrl(id), {
+          method: "POST",
+          headers: {
+            "X-CSRFToken": CSRF_TOKEN,
+            "X-Requested-With": "XMLHttpRequest",
+          },
+        });
+
+        if (!res.ok) {
+          throw new Error("Request failed");
+        }
+
+        const data = await res.json();
+
+        if (!data.ok) {
+          throw new Error(data.error || "Could not update ticket");
+        }
+
+        if (data.is_used) {
+          btn.classList.remove("unused");
+          btn.classList.add("used");
+          label.textContent = "Used ✓";
+        } else {
+          btn.classList.remove("used");
+          btn.classList.add("unused");
+          label.textContent = "Mark used";
+        }
+
+        usedAtCell.textContent = data.used_at || "";
+      } catch (err) {
+        console.error(err);
+        label.textContent = previousText;
+        alert("Couldn't update this ticket. Please try again.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
 </script>
 {% endblock extra_js %}
