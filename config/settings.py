@@ -31,7 +31,7 @@ EMAIL_BACKEND = 'anymail.backends.brevo.EmailBackend'
 ANYMAIL = {
     "BREVO_API_KEY": env('BREVO_API_KEY'),
 }
-DEFAULT_FROM_EMAIL = 'info.centryxit@gmail.com' 
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL","info.centryxit@gmail.com")
 
 
 if PRODUCTION:
